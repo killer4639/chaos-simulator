@@ -1,0 +1,23 @@
+experiment:
+  name: "sample-container-chaos"
+  description: "Demo experiment: pause a database, then kill a service node"
+
+targets:
+  - name: app-node
+    type: docker
+    container: "app-node"
+
+faults:
+  - type: pause
+    target: app-node
+    after: 5s
+    duration: 10s
+
+  - type: restart
+    target: app-node
+    after: 25s
+
+  - type: kill
+    target: app-node
+    after: 40s
+

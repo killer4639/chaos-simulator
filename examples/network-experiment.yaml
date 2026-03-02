@@ -1,0 +1,22 @@
+experiment:
+  name: "network-chaos-demo"
+  description: "Demo network faults: latency, packet loss, bandwidth throttle"
+
+targets:
+  - name: app-node
+    type: docker
+    container: "app-node"
+
+faults:
+  - type: network-delay
+    target: app-node
+    delay: 200ms
+    jitter: 50ms
+    after: 3s
+    duration: 10s
+
+  - type: packet-loss
+    target: app-node
+    loss: 30
+    after: 15s
+    duration: 10s
